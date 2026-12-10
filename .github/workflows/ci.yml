@@ -1,0 +1,33 @@
+name: Retail DW ClickHouse CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install test runner
+        run: pip install pytest
+
+      - name: Run unit tests
+        run: pytest -v tests/
+
+      - name: Validate Docker Compose syntax
+        run: docker compose --env-file .env.example config -q
+
+      - name: Build ETL & API Docker images
+        run: |
+          docker build -f etl/Dockerfile -t retail-ch-etl:ci .
+          docker build -f api/Dockerfile -t retail-ch-api:ci .

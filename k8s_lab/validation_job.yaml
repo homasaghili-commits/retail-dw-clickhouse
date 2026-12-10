@@ -1,0 +1,20 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: retail-dw-validation-job
+  namespace: default
+  labels:
+    app: retail-dw-clickhouse
+spec:
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        job: retail-dw-validation
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: validator
+          image: retail_ch-rch_etl:latest
+          imagePullPolicy: Never
+          command: ["pytest", "-v", "/app/tests/test_pipeline.py"]

@@ -1,0 +1,7 @@
+psycopg2-binary==2.9.9
+clickhouse-connect==0.7.19
+pandas==2.2.2
+pyarrow==17.0.0
+matplotlib==3.9.2
+psutil==6.0.0
+pytest==8.3.2
