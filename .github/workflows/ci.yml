@@ -25,7 +25,9 @@ jobs:
         run: pytest -v tests/
 
       - name: Validate Docker Compose syntax
-        run: docker compose --env-file .env.example config -q
+        run: |
+          cp .env.example .env
+          docker compose config -q
 
       - name: Build ETL & API Docker images
         run: |
